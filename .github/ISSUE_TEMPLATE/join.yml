@@ -1,0 +1,87 @@
+name: Be in the game
+description: Send your look, your character and your voice, and you may end up on the market square.
+title: "New character: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Want to be in Weekendowi Alkoholicy?
+
+        Fill in the form below. You will become a cartoon character in the game: your clothes, hair and general look, not an exact copy of your face.
+
+        > **Everything you send here is public.** Anyone can see it, even without a GitHub account. Do not post your surname, phone number, address or anything else you want to keep private. If you do not want your face online, crop it out of the photo and describe it in words.
+
+        Only send photos and recordings of yourself, and only if you are 18 or older.
+  - type: input
+    id: nick
+    attributes:
+      label: Name of your character
+      description: A nickname is best. It will be shown in the game.
+      placeholder: Heniu
+    validations:
+      required: true
+  - type: textarea
+    id: character
+    attributes:
+      label: Describe your character
+      description: Who are they, what are they like, what do they always say, what do they drink, what should they do in the game?
+      placeholder: He always knows a shortcut and always gets lost. Never pays, but always "will pay you back on Friday".
+    validations:
+      required: true
+  - type: textarea
+    id: clothes
+    attributes:
+      label: Photo of your clothes
+      description: One photo from head to toe, standing straight, in good light. Drag the photo into this box. A photo from the back helps too. Images can be up to 10 MB.
+    validations:
+      required: true
+  - type: textarea
+    id: face
+    attributes:
+      label: Hair and face
+      description: Describe your hair, beard, glasses, cap. You can add a photo, but remember that it will be public.
+      placeholder: Short dark hair, beard, round glasses, always in a cap.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ## Your voice
+
+        Read this text out loud, in Polish, in your normal voice. Shout where it should be shouted. A quiet room, no music, phone about 20 cm from your mouth. It takes about a minute.
+
+        > Cześć, tu **(your nickname)**. Mam skończone 18 lat i zgadzam się, żeby mój głos i moja postać były w grze „Weekendowi Alkoholicy”.
+        >
+        > No siema! Gdzie wy się podziewacie, co? Stoję tu już od godziny, zimno jak cholera, a żaden nawet nie zadzwoni.
+        >
+        > Dobra, słuchajcie. Wczoraj poszedłem do sklepu po chleb, masło i sześć jajek. Wróciłem o północy, bez chleba, za to z cudzym rowerem. Żona pyta: „Co to jest?”. No jak to co? Okazja!
+        >
+        > Ej, ej, ej! Zostaw to! Mówię ci, zostaw, bo się rozleje! No i masz. Brawo. Pięknie, kurwa, po prostu pięknie.
+        >
+        > A tak szczerze… lubię te nasze wieczory. Siedzimy, gadamy, nic się nie dzieje. I właśnie o to chodzi.
+  - type: textarea
+    id: voice
+    attributes:
+      label: Voice recording
+      description: Drag the file here. MP3 and WAV work. If your phone saves M4A, put it in a ZIP file, or record a short video (MP4 or MOV, up to 10 MB) with the camera covered. You can skip this and add it later in a comment.
+  - type: textarea
+    id: lines
+    attributes:
+      label: Your own lines
+      description: Is there something your character must say? Write it here, in Polish.
+      placeholder: Ja tylko na jedno.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you send
+      options:
+        - label: I am 18 or older, and the photos and recordings show only me.
+          required: true
+        - label: I agree to be turned into a cartoon character in this game, with my voice or a voice made from my recording.
+          required: true
+        - label: I understand that this form, the photos and the recordings are public.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        Not every character will make it into the game. If you change your mind, write a comment here and your character will be removed from the game.

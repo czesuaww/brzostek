@@ -14,6 +14,10 @@ This is a beta: the story stops there and you can keep walking around. Got an id
 
 Progress is saved in your browser.
 
+## Be in the game
+
+Want to become a character? [Fill in this form](https://github.com/czesuaww/brzostek/issues/new?template=join.yml): describe your character, add a photo of your clothes and read a short text out loud. The form and everything you attach are public.
+
 ## Controls
 
 | Key | Action |
