@@ -9,6 +9,8 @@ A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set 
 1. Survive the host's welcome: crouch when a can is flying.
 2. Walk to the market square with the host and meet his friend outside the shop.
 3. Go into the shop, collect six beers, pay at the till and bring them to the guys.
+4. The beers are gone: go back to the shop together, stand by while the friend makes a scene, and grab the bag.
+5. Walk to the church with both of them and hand out the beers in front of the church wall.
 
 This is a beta: the story stops there and you can keep walking around. Got an idea for what happens next? [Open an issue](https://github.com/czesuaww/brzostek/issues/new).
 
@@ -42,6 +44,7 @@ On a phone, use the on-screen stick to walk, drag to look around, and tap the bu
 - Terrain, building shapes and aerial photos: Head Office of Geodesy and Cartography, Poland (geoportal.gov.pl).
 - Roads and addresses: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
 - Facade colours and layout: read from photos by [KartaView](https://kartaview.org) contributors (CC BY-SA 4.0).
+- Church details: looked up in photos on [Wikimedia Commons](https://commons.wikimedia.org); no photo is included in the game.
 - Engine: [Three.js](https://threejs.org) (MIT). Trees: ez-tree (MIT).
 
 The market square layout (benches, trees, lawns) comes from OpenStreetMap and the aerial photo. The look of the monument, the chapel, the shopfronts and the whole shop interior is made up. Anything else not visible in the photos is a guess. This repository holds only the built game, without the source code.
