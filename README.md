@@ -7,10 +7,9 @@ A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set 
 ## Missions
 
 1. Survive the host's welcome: crouch when a can is flying.
-2. Collect eight empty cans.
-3. Walk to the shop with the host and Jazz the dog, and come back.
-4. Find Donek the cat and pet him.
-5. Throw a can for Jazz three times.
+2. Walk to the market square with the host and meet his friend outside the shop.
+3. Find Donek the cat and pet him.
+4. Throw a can for Jazz three times.
 
 Progress is saved in your browser.
 
