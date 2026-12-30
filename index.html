@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+<meta name="robots" content="noindex, nofollow">
+  <title>Brzostek: 11 Listopada</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317469e'/><text x='16' y='23' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='white'>11</text></svg>" />
+  <script type="module" crossorigin src="./assets/index-CbLgVtFW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FgJr1185.css">
+</head>
+<body>
+<canvas id="gra" tabindex="0" aria-label="Widok gry"></canvas>
+<div id="hud" hidden>
+  <div id="adres"><b></b><span></span></div>
+  <canvas id="mapa" width="360" height="360" aria-label="Mapa okolicy"></canvas>
+  <div id="celownik"></div>
+  <div id="podpowiedz"></div>
+  <button id="menu-btn" type="button">Menu</button>
+  <div id="joy"><i></i></div><button id="skok" type="button">Skok</button>
+</div>
+<main id="start">
+  <form id="panel" autocomplete="off">
+    <p class="tabl">Brzostek</p>
+    <h1>Gdzie chcesz stanąć?</h1>
+    <div class="pole"><label for="adr">11 Listopada</label><input id="adr" name="adr" inputmode="text" placeholder="numer, np. 12" spellcheck="false" maxlength="24" aria-describedby="info" disabled /><button id="go" type="submit" disabled>Wejdź</button></div>
+    <p id="info" role="status">Wczytuję ulicę…</p>
+    <div id="pasek"><i></i></div>
+    <ul id="lista" aria-label="Pasujące adresy"></ul>
+    <div class="opcje"><fieldset><legend>Pora dnia</legend><div id="pora"></div></fieldset><fieldset><legend>Pogoda</legend><div id="pogoda"></div></fieldset><fieldset><legend>Jakość</legend><div id="jakosc"></div></fieldset></div>
+    <p class="klaw"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> chodzenie <kbd>Shift</kbd> bieg <kbd>Spacja</kbd> skok <kbd>T</kbd> pora dnia <kbd>P</kbd> pogoda <kbd>Esc</kbd> menu</p>
+    <details><summary>Skąd są dane</summary><p>Rzeźba terenu, bryły budynków i zdjęcia lotnicze: Główny Urząd Geodezji i Kartografii (geoportal.gov.pl). Drogi i adresy: © autorzy <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licencja ODbL. Kolory i układ elewacji odczytane ze zdjęć autorów <a href="https://kartaview.org" target="_blank" rel="noopener">KartaView</a> (CC BY-SA 4.0) z lat 2019–2020. Czego nie widać na zdjęciach, jest domysłem.</p></details>
+  </form>
+</main>
+</body>
+</html>
