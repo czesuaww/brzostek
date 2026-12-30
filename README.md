@@ -8,8 +8,9 @@ A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set 
 
 1. Survive the host's welcome: crouch when a can is flying.
 2. Walk to the market square with the host and meet his friend outside the shop.
-3. Find Donek the cat and pet him.
-4. Throw a can for Jazz three times.
+3. Go into the shop, collect six beers, pay at the till and bring them to the guys.
+
+This is a beta: the story stops there and you can keep walking around. Got an idea for what happens next? [Open an issue](https://github.com/czesuaww/brzostek/issues/new).
 
 Progress is saved in your browser.
 
@@ -39,4 +40,4 @@ On a phone, use the on-screen stick to walk, drag to look around, and tap the bu
 - Facade colours and layout: read from photos by [KartaView](https://kartaview.org) contributors (CC BY-SA 4.0).
 - Engine: [Three.js](https://threejs.org) (MIT). Trees: ez-tree (MIT).
 
-Anything not visible in the photos is a guess. This repository holds only the built game, without the source code.
+The market square layout (benches, trees, lawns) comes from OpenStreetMap and the aerial photo. The look of the monument, the chapel, the shopfronts and the whole shop interior is made up. Anything else not visible in the photos is a guess. This repository holds only the built game, without the source code.
