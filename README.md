@@ -45,6 +45,8 @@ On a phone, use the on-screen stick to walk, drag to look around, and tap the bu
 - Roads and addresses: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
 - Facade colours and layout: read from photos by [KartaView](https://kartaview.org) contributors (CC BY-SA 4.0).
 - Church details: looked up in photos on [Wikimedia Commons](https://commons.wikimedia.org); no photo is included in the game.
+- Surface photos (asphalt, paving, plaster, brick, wood, stone and others): [Poly Haven](https://polyhaven.com), CC0.
+- Music: original theme written and synthesised for this game.
 - Engine: [Three.js](https://threejs.org) (MIT). Trees: ez-tree (MIT).
 
 The market square layout (benches, trees, lawns) comes from OpenStreetMap and the aerial photo. The look of the monument, the chapel, the shopfronts and the whole shop interior is made up. Anything else not visible in the photos is a guess. This repository holds only the built game, without the source code.
