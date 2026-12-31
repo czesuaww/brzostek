@@ -6,7 +6,7 @@ A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set 
 
 ## Missions
 
-1. Survive the host's welcome: crouch when a can is flying.
+1. Walk up the street: the host comes out to meet you and greets you like an old friend.
 2. Walk to the market square with the host and meet his friend outside the shop.
 3. Go into the shop, collect six beers, pay at the till and bring them to the guys.
 4. The beers are gone: go back to the shop together, stand by while the friend makes a scene, and grab the bag.
