@@ -1,7 +1,12 @@
 // The node list shared by the exporters and the run time (see MOST.md). Plain module without imports:
 // it works on window.__gra of the old game and on window.most.g of the headless logic alike.
 export const GRUPY = ['pan', 'kolega', 'mama', 'pani', 'kot', 'pies', 'reka', 'ruchome']
-export const DODATKOWE = 16, NA_WEZEL = 10
+export const DODATKOWE = 88, NA_WEZEL = 10
+/** what the host and the friend are doing, as a number (place in this list + 1, 0 = not known); Assets/Skrypty/Ruch.cs has the same list */
+export const AKCJE = ['stoi', 'prosto', 'pyta', 'wzrusza', 'biodra', 'zauwaza', 'gada', 'krzyczy', 'toast', 'pije', 'siega', 'otwiera', 'rzut', 'podchodzi', 'do', 'idz', 'spacer', 'upadek', 'macha', 'pusta', 'daje', 'mow', 'dzwoni', 'telefon', 'wola', 'czeka', 'szlak', 'trzezwy', 'szturcha', 'podnosi', 'zabawa', 'aport']
+/** names of the whole-body poses, same rule */
+export const POZY = ['stoi', 'pije', 'otwiera', 'siega', 'piesc', 'wskaz', 'rece', 'zamach', 'rzut', 'toast', 'macha', 'padaT', 'lezyT', 'siedzi', 'kleka', 'padaP', 'lezyP', 'kuca']
+const GESTY = ['drapie', 'drapie', 'glaszcz', 'luz'] // small gestures of the free hand are told apart by their hand shape and length
 const LUDZIE = ['pan', 'kolega', 'mama', 'pani']
 
 /** every node with its source: { grupa, nazwa, rodzic, o, i } (o: three.js object, i: instance number, or -1) */
@@ -48,8 +53,14 @@ function obrot(m, a, s, q) {
   else { k = 2 * Math.sqrt(1 + r(10) - r(0) - r(5)); q[3] = (r(1) - r(4)) / k; q[0] = (r(8) + r(2)) / k; q[1] = (r(9) + r(6)) / k; q[2] = .25 * k }
 }
 
+const kat = a => Math.atan2(Math.sin(a), Math.cos(a))
+/** how a line is said, from the hints for the recording: 0 ordinary, 1 cheerful, 2 asking or unsure, 3 angry, 4 quiet or sad, 5 triumph */
+const NASTROJE = [[1, /ale weso/], [5, /triumf|zwycięsk|wielka radość|z całego serca$/], [3, /wściek|wkurz|groźnie|krzyk|oburz|zirytow|ostro|rozkaz|pretensj|stanowcz|pouczaj|urażon|głośno|zniecierpliw/], [4, /cicho|półgłos|ściszon|szept|żal|płacz|wzrusz|smut|zmęcz|zrezygn|politowan|pod nosem|stękając|przeprasz|przestrasz|rozmarz|czule|błogo/], [1, /weso|żart|śmie|zadowol|dumn|dum|szczer|serdecz|radoś|zachwyc|triumf|toast|śpiew|zaczepn|uśmiech|znajom|rozmach|komentator|uroczy|łask|poczci/], [2, /niedowierz|podejrzliw|niewinn|szuka|tłumacz|liczysz|nie dowierzasz|ramion|coraz mniej|filozof|logik/]]
+const nastroj = k => { const j = (k.jak ?? '').toLowerCase(), kt = k.kat ?? ''; for (const [n, r] of NASTROJE) if (r.test(j)) return n; return /krzyczy|zauwaza/.test(kt) ? 3 : k.t?.includes('?') ? 2 : 0 }
+
 /** makes the writer: zapisz(array, offset) fills one frame; zapisz.liczba = how many numbers a frame has */
 export function zapisywacz(g) {
+  for (const P of [g.pan, g.kolega]) if (!P.__podsluch) { P.__podsluch = true; const o = P.onMow; P.onMow = (k, d, p) => { P.__nastroj = nastroj(k); P.__kwestia = ((P.__kwestia ?? 0) + 1) % 4096; return o(k, d, p) } }
   const L = obiekty(g), q = [0, 0, 0, 1], mrug = LUDZIE.map(k => g[k])
   // parents of the "world" nodes never move, so their place is worked out once
   const W = L.map(({ o, rodzic, i }) => {
@@ -58,6 +69,13 @@ export function zapisywacz(g) {
     return { p, pos, rot, sk, v: o.position.clone(), r: o.quaternion.clone(), prosta: p.matrixWorld.elements.every((e, k) => e === (k % 5 ? 0 : 1)) }
   })
   const widac = p => { for (; p; p = p.parent) if (!p.visible) return false; return true }
+  /** 24 numbers about one man, see MOST.md; n: counts how many things he has started, so that the same thing twice in a row can be told apart */
+  const czynnosc = (P, c, T, a) => {
+    const A = P.akcja, L = P.gL, kto = P.na; if (A !== c.a) { c.a = A; c.n = (c.n + 1) % 4096 } if (L !== c.l) { c.l = L; c.g = L ? GESTY.indexOf(L.g.d) + (L.g.n === 'glowa' ? 1 : 0) + 1 : 0 }
+    T[a] = AKCJE.indexOf(A.n) + 1; T[a + 1] = P.t; T[a + 2] = Math.min(A.T, 999); T[a + 3] = c.n; T[a + 4] = P.v; T[a + 5] = P.faza; T[a + 6] = P.om; T[a + 7] = P.czas < P.mowi ? 1 : 0
+    T[a + 8] = (P.jest ? 1 : 0) + (P.siatka ? 2 : 0) + (P.tryb === 'awantura' ? 4 : 0) + (P.czeka ? 8 : 0) + (A.n === 'macha' || P.ogl || A.n === 'szlak' && P.cel.ly > 35 ? 16 : 0) + (P.pkt.length ? 32 : 0)
+    T[a + 9] = POZY.indexOf(P.pn) + 1; { const q = g.reka?.patrzy?.(P); c.w = (c.w ?? 0) + ((q ? 1 : 0) - (c.w ?? 0)) * .12; if (q) { const d = Math.hypot(q.x - P.x, q.z - P.z); c.y = Math.max(-1.15, Math.min(1.15, kat(Math.atan2(P.z - q.z, q.x - P.x) - P.kier))); c.p = Math.max(-.4, Math.min(.4, Math.atan2(q.y - P.y - 1.55, Math.max(.5, d)))) } T[a + 10] = P.py + ((c.y ?? 0) - P.py) * c.w; T[a + 11] = P.pp + ((c.p ?? 0) - P.pp) * c.w } /* eyes on the player in a handshake or a toast */ T[a + 12] = c.g; T[a + 13] = L ? L.t : 0; T[a + 14] = P.gy[0] - P.y; T[a + 15] = P.gy[1] - P.y; T[a + 16] = P.ogl ? P.katOgl : 0; T[a + 17] = P.c.pij; T[a + 18] = P.c.ot; T[a + 19] = P.c.lw; T[a + 20] = Math.min(99, kto.d); T[a + 21] = P.__nastroj ?? 0; T[a + 22] = A.n === 'upadek' && A.tyl !== false ? 1 : 0; T[a + 23] = P.__kwestia ?? 0
+  }, licz = [{ n: 0 }, { n: 0 }]
   const zapisz = (T, a = 0) => {
     for (let k = 0; k < L.length; k++, a += NA_WEZEL) {
       const { o, rodzic, i } = L[k]; let x, y, z, qx, qy, qz, qw, sx, sy, sz, v = o.visible
@@ -73,6 +91,7 @@ export function zapisywacz(g) {
     }
     const c = g.cam, p = c.position, r = c.quaternion; T[a] = p.x - 690; T[a + 1] = p.y; T[a + 2] = 560 - p.z; T[a + 3] = -r.x; T[a + 4] = -r.y; T[a + 5] = r.z; T[a + 6] = r.w; T[a + 7] = c.fov
     for (let k = 0; k < 4; k++) { T[a + 8 + k] = zacisnij(mrug[k].pys); T[a + 12 + k] = zacisnij(Math.sin(Math.PI * Math.min(1, mrug[k].mr))) }
+    czynnosc(g.pan, licz[0], T, a + 16); czynnosc(g.kolega, licz[1], T, a + 40); if (g.reka?.zapisz) g.reka.zapisz(T, a + 64); else T.fill(0, a + 64, a + 88) /* the player's hands, reka.js */
   }
   zapisz.liczba = L.length * NA_WEZEL + DODATKOWE; zapisz.wezly = L.length; zapisz.lista = L; return zapisz
 }
