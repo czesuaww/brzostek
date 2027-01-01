@@ -1,8 +1,10 @@
-# Weekendowi Alkoholicy: Edycja Brzostek (version 1)
+# Weekendowi Alkoholicy: Edycja Brzostek (v1.1)
 
 A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set at 11 Listopada Street in Brzostek, Poland. You start in front of house no. 12, where the host greets strangers by throwing empty beer cans. The game interface and voices are in Polish.
 
 **[Play the game](https://czesuaww.github.io/brzostek/)**
+
+The first visit downloads about 125 MB, so Wi-Fi is a good idea. It needs a browser with WebGL 2; a computer is recommended.
 
 ## Missions
 
@@ -47,6 +49,7 @@ On a phone, use the on-screen stick to walk, drag to look around, and tap the bu
 - Church details: looked up in photos on [Wikimedia Commons](https://commons.wikimedia.org); no photo is included in the game.
 - Surface photos (asphalt, paving, plaster, brick, wood, stone and others): [Poly Haven](https://polyhaven.com), CC0.
 - Music: original theme written and synthesised for this game.
-- Engine: [Three.js](https://threejs.org) (MIT). Trees: ez-tree (MIT).
+- Engine: [Unity](https://unity.com) 6 for the graphics, [Three.js](https://threejs.org) (MIT) inside the game logic. Trees: ez-tree (MIT).
+- Base bodies and clothes of the two men: [MakeHuman / MPFB](https://static.makehumancommunity.org/mpfb.html) assets, CC0. Cars, the dog and the shop goods were modelled for this game.
 
 The market square layout (benches, trees, lawns) comes from OpenStreetMap and the aerial photo. The look of the monument, the chapel, the shopfronts and the whole shop interior is made up. Anything else not visible in the photos is a guess. This repository holds only the built game, without the source code.
