@@ -1,6 +1,6 @@
-# Weekendowi Alkoholicy: Edycja Brzostek (v1.1)
+# Weekendowi Alkoholicy: Edycja Brzostek (v1.2)
 
-A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set at 11 Listopada Street in Brzostek, Poland. You start in front of house no. 12, where the host greets strangers by throwing empty beer cans. The game interface and voices are in Polish.
+A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set at 11 Listopada Street in Brzostek, Poland. You start in front of house no. 12, where the host comes out to meet you. The walk starts in the early evening and it gets dark along the way; spring, summer, autumn or winter can be chosen in the settings. The game interface and voices are in Polish.
 
 **[Play the game](https://czesuaww.github.io/brzostek/)**
 
@@ -8,7 +8,7 @@ The first visit downloads about 125 MB, so Wi-Fi is a good idea. It needs a brow
 
 ## Missions
 
-1. Walk up the street: the host comes out to meet you and greets you like an old friend.
+1. Wait in front of the house: the host comes out of the door and greets you like an old friend.
 2. Walk to the market square with the host and meet his friend outside the shop.
 3. Go into the shop, collect six beers, pay at the till and bring them to the guys.
 4. The beers are gone: go back to the shop together, stand by while the friend makes a scene, and grab the bag.
@@ -33,7 +33,7 @@ Want to become a character? [Fill in this form](https://github.com/czesuaww/brzo
 | E | pet, talk, pick up |
 | Q | whistle for the cat and the dog |
 | R | throw a can |
-| T | time of day |
+| T | season |
 | P | weather |
 | F | fly |
 | M | sound on or off |
@@ -46,7 +46,7 @@ On a phone, use the on-screen stick to walk, drag to look around, and tap the bu
 - Terrain, building shapes and aerial photos: Head Office of Geodesy and Cartography, Poland (geoportal.gov.pl).
 - Roads and addresses: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
 - Facade colours and layout: read from photos by [KartaView](https://kartaview.org) contributors (CC BY-SA 4.0).
-- Church details: looked up in photos on [Wikimedia Commons](https://commons.wikimedia.org); no photo is included in the game.
+- Church and Town Office details: looked up in photos on [Wikimedia Commons](https://commons.wikimedia.org); no photo is included in the game.
 - Surface photos (asphalt, paving, plaster, brick, wood, stone and others): [Poly Haven](https://polyhaven.com), CC0.
 - Music: original theme written and synthesised for this game.
 - Engine: [Unity](https://unity.com) 6 for the graphics, [Three.js](https://threejs.org) (MIT) inside the game logic. Trees: ez-tree (MIT).
