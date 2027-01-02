@@ -1,7 +1,7 @@
 // The node list shared by the exporters and the run time (see MOST.md). Plain module without imports:
 // it works on window.__gra of the old game and on window.most.g of the headless logic alike.
 export const GRUPY = ['pan', 'kolega', 'mama', 'pani', 'kot', 'pies', 'reka', 'ruchome']
-export const DODATKOWE = 88, NA_WEZEL = 10
+export const DODATKOWE = 92, NA_WEZEL = 10
 /** what the host and the friend are doing, as a number (place in this list + 1, 0 = not known); Assets/Skrypty/Ruch.cs has the same list */
 export const AKCJE = ['stoi', 'prosto', 'pyta', 'wzrusza', 'biodra', 'zauwaza', 'gada', 'krzyczy', 'toast', 'pije', 'siega', 'otwiera', 'rzut', 'podchodzi', 'do', 'idz', 'spacer', 'upadek', 'macha', 'pusta', 'daje', 'mow', 'dzwoni', 'telefon', 'wola', 'czeka', 'szlak', 'trzezwy', 'szturcha', 'podnosi', 'zabawa', 'aport']
 /** names of the whole-body poses, same rule */
@@ -91,7 +91,7 @@ export function zapisywacz(g) {
     }
     const c = g.cam, p = c.position, r = c.quaternion; T[a] = p.x - 690; T[a + 1] = p.y; T[a + 2] = 560 - p.z; T[a + 3] = -r.x; T[a + 4] = -r.y; T[a + 5] = r.z; T[a + 6] = r.w; T[a + 7] = c.fov
     for (let k = 0; k < 4; k++) { T[a + 8 + k] = zacisnij(mrug[k].pys); T[a + 12 + k] = zacisnij(Math.sin(Math.PI * Math.min(1, mrug[k].mr))) }
-    czynnosc(g.pan, licz[0], T, a + 16); czynnosc(g.kolega, licz[1], T, a + 40); if (g.reka?.zapisz) g.reka.zapisz(T, a + 64); else T.fill(0, a + 64, a + 88) /* the player's hands, reka.js */
+    czynnosc(g.pan, licz[0], T, a + 16); czynnosc(g.kolega, licz[1], T, a + 40); if (g.reka?.zapisz) g.reka.zapisz(T, a + 64); else T.fill(0, a + 64, a + 88); if (g.pijany) g.pijany.zapisz(T, a + 88); else T.fill(.4, a + 88, a + 92) /* how drunk: historia.js */ /* the player's hands, reka.js */
   }
   zapisz.liczba = L.length * NA_WEZEL + DODATKOWE; zapisz.wezly = L.length; zapisz.lista = L; return zapisz
 }
