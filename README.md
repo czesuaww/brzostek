@@ -1,6 +1,6 @@
-# Weekendowi Alkoholicy: Edycja Brzostek (v1.2)
+# Weekendowi Alkoholicy: Edycja Brzostek (v1.3)
 
-A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set at 11 Listopada Street in Brzostek, Poland. You start in front of house no. 12, where the host comes out to meet you. The walk starts in the early evening and it gets dark along the way; spring, summer, autumn or winter can be chosen in the settings. The game interface and voices are in Polish.
+A first-person browser comedy game ("Weekend Alcoholics: Brzostek Edition") set at 11 Listopada Street in Brzostek, Poland. You start in front of house no. 12, where the host comes out to meet you. The walk starts in the early evening and it gets dark along the way; spring, summer, autumn or winter can be chosen in the settings. Picture quality has four levels, the highest one for strong computers only; the game picks a level at the first start and you can change it in the settings. The game interface and voices are in Polish.
 
 **[Play the game](https://czesuaww.github.io/brzostek/)**
 
